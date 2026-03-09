@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mood-happy: #FFD93D;
+  --color-mood-calm: #6BCB77;
+  --color-mood-anxious: #E8A838;
+  --color-mood-sad: #4D96FF;
+  --color-mood-angry: #FF6B6B;
+  --color-mood-excited: #FF9F45;
+  --color-mood-tired: #9B9B9B;
+  --color-mood-neutral: #C4C4C4;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #f8f6f3;
+  --bg-elevated: #ffffff;
+  --text: #2d2a26;
+  --text-muted: #6b6560;
+  --border: #e8e4df;
+  --accent: #5b8a72;
+  --accent-soft: #e8f0ec;
+}
+
+.dark {
+  --bg: #1a1917;
+  --bg-elevated: #252320;
+  --text: #f0ebe6;
+  --text-muted: #9c958e;
+  --border: #3d3935;
+  --accent: #6BCB77;
+  --accent-soft: #1e2e22;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Transitions */
+.mood-cell {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mood-cell:hover {
+  transform: scale(1.08);
+}
+.mood-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mood-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mood-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.dark .mood-btn:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.35s ease forwards;
+}
+
+/* Mood continuum slider: visible thumb */
+input[type="range"].mood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--border);
+}
+input[type="range"].mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].mood-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+input[type="range"].mood-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
+  background: transparent;
+}
+input[type="range"].mood-slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+}
