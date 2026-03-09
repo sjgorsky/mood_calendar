@@ -87,7 +87,11 @@ export function MoodCirclePicker({
     <div
       ref={containerRef}
       className="relative select-none touch-none overflow-visible"
-      style={{ width: TOTAL_SIZE, height: TOTAL_SIZE }}
+      style={{
+        width: TOTAL_SIZE,
+        height: TOTAL_SIZE,
+        perspective: '1200px',
+      }}
       aria-label={ariaLabel}
     >
       <div
@@ -97,7 +101,15 @@ export function MoodCirclePicker({
           top: PADDING,
           width: SIZE,
           height: SIZE,
-          background: moodWheelGradientCss(),
+          transform: 'rotateX(-12deg)',
+          transformStyle: 'preserve-3d',
+          background: [
+            'radial-gradient(ellipse 100% 100% at 35% 25%, rgba(255,255,255,0.45) 0%, transparent 50%)',
+            'radial-gradient(ellipse 100% 100% at 65% 85%, rgba(0,0,0,0.25) 0%, transparent 50%)',
+            moodWheelGradientCss(),
+          ].join(', '),
+          boxShadow:
+            '0 40px 80px -20px rgba(0,0,0,0.4), 0 15px 35px -15px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.08) inset',
         }}
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('[role="slider"]')) return
