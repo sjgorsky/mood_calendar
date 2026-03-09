@@ -8,7 +8,8 @@ A mood tracking app that maps daily emotions to colors and visualizes them on a 
 - **Vite** for build and dev server
 - **Tailwind CSS v4** for styling
 - **Recharts** for trend charts (pie, bar)
-- **Local storage** for persistence (no backend)
+- **Supabase** for auth (email/password)
+- **Local storage** for mood entries (user-scoped)
 
 ## Features
 
@@ -19,12 +20,24 @@ A mood tracking app that maps daily emotions to colors and visualizes them on a 
 
 ## Run locally
 
-```bash
-npm install
-npm run dev
-```
+1. Create a [Supabase project](https://supabase.com/dashboard) and get your Project URL and anon key from **Project Settings > API**.
+2. Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
 
-Open [http://localhost:5173](http://localhost:5173).
+   ```
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+3. In Supabase Dashboard, set **Authentication > URL Configuration > Site URL** to `http://localhost:5173` for local dev.
+
+4. Install and run:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+Open [http://localhost:5173](http://localhost:5173). Sign up or sign in to access your mood journal.
 
 ## Build
 
@@ -33,4 +46,4 @@ npm run build
 npm run preview   # serve dist
 ```
 
-Data is stored in `localStorage` under the key `mood-calendar-entries`. You can later replace this with an API or database.
+Mood entries are stored in `localStorage` under `mood-calendar-entries-{userId}`. User accounts are managed by Supabase Auth.

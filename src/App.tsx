@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { useAuth } from './contexts/AuthContext'
 import { useMoodEntries } from './hooks/useMoodEntries'
 import { useDarkMode } from './hooks/useDarkMode'
 import { Header } from './components/Header'
@@ -6,12 +7,14 @@ import { MoodEntryForm } from './components/MoodEntryForm'
 import { CalendarHeatmap } from './components/CalendarHeatmap'
 import { Trends } from './components/Trends'
 import { DayDetailModal } from './components/DayDetailModal'
+import { AuthPage } from './components/AuthPage'
 import type { MoodEntry, MoodBreakdown, MoodPoint } from './types'
 import { todayKey } from './utils/calendar'
 
 function App() {
+  const { user, loading, signOut } = useAuth()
   const [dark, setDark] = useDarkMode()
-  const { entries, addEntry } = useMoodEntries()
+  const { entries, addEntry } = useMoodEntries(user?.id)
   const [modal, setModal] = useState<{ dateStr: string; entry: MoodEntry | null } | null>(null)
   const now = new Date()
   const trendView = { month: now.getMonth() + 1, year: now.getFullYear() }
@@ -39,9 +42,21 @@ function App() {
     .sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0] ?? null
   const hasAnyEntries = entries.length > 0
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse text-[var(--text-muted)]">Loading…</div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <AuthPage />
+  }
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header dark={dark} onToggleDark={() => setDark(!dark)} />
+      <div className="min-h-screen flex flex-col">
+      <Header dark={dark} onToggleDark={() => setDark(!dark)} onSignOut={signOut} />
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
         <section>
